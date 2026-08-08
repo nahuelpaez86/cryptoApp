@@ -29,7 +29,8 @@ class FavoriteCryptocurrenciesViewController : BaseViewController{
     lazy var EmptyViewComponent:EmptyView = {
         let view = EmptyView()
        view.translatesAutoresizingMaskIntoConstraints = false
-       view.setData(title: "No Cryptocurrencies fav", description: "You don't have")
+       view.setData(title: "Todavia no tenes favoritas",
+                    description: "Marca una moneda con la estrella para verla aca.")
        view.isHidden = true
        return view
     }()
@@ -49,7 +50,7 @@ class FavoriteCryptocurrenciesViewController : BaseViewController{
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = AppColors.White3
+        view.backgroundColor = AppColors.canvas
         setView()
         viewModel?.delegate = self
     }

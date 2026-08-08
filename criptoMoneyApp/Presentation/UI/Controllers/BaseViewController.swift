@@ -15,10 +15,10 @@ class BaseViewController: UIViewController {
     func showLoading() {
           if loadingView == nil {
               loadingView = UIView(frame: view.bounds)
-              loadingView?.backgroundColor = UIColor(white: 0, alpha: 0.03)
-              let activityIndicator = UIActivityIndicatorView(style: .whiteLarge)
+              loadingView?.backgroundColor = AppColors.canvas
+              let activityIndicator = UIActivityIndicatorView(style: .medium)
               activityIndicator.center = loadingView!.center
-              activityIndicator.color = .black
+              activityIndicator.color = AppColors.inkTertiary
               loadingView?.addSubview(activityIndicator)
               view.addSubview(loadingView!)
               loadingView?.alpha = 0.0 // Establecer la opacidad inicial en 0

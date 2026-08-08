@@ -45,7 +45,7 @@ class HomeViewController: BaseViewController {
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .vertical
         stackView.distribution = .fill
-        stackView.spacing = 5
+        stackView.spacing = AppSpacing.lg
         return stackView
     }()
 
@@ -64,7 +64,7 @@ class HomeViewController: BaseViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = AppColors.White3
+        view.backgroundColor = AppColors.canvas
         setView()
         viewModel?.delegate = self
         viewModel?.initData()

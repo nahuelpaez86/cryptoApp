@@ -19,7 +19,7 @@ class CryptocurrencyDetailViewController :BaseViewController {
     
     lazy var stackView : UIStackView = {
         let stack = UIStackView()
-        stack.spacing = 8
+        stack.spacing = AppSpacing.md
         stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false
         return stack
@@ -36,7 +36,7 @@ class CryptocurrencyDetailViewController :BaseViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = AppColors.White
+        view.backgroundColor = AppColors.canvas
         configView()
         viewModel?.setInformation()
     }
@@ -60,13 +60,11 @@ class CryptocurrencyDetailViewController :BaseViewController {
             navBar.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
             navBar.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
             navBar.heightAnchor.constraint(equalToConstant: 44),
-            stackView.topAnchor.constraint(equalTo: navBar.topAnchor,constant: 50),
-            
-            stackView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor,constant: 15),
-            stackView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor,constant: -15)
+            stackView.topAnchor.constraint(equalTo: navBar.bottomAnchor,constant: AppSpacing.xl),
+
+            stackView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor,constant: AppLayout.screenMargin),
+            stackView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor,constant: -AppLayout.screenMargin)
         ])
-       
-        view.backgroundColor = AppColors.White3
     }
     
     private func setHeader(_ name:String,_ price:String ,_ image:String,_ isFav:String) {

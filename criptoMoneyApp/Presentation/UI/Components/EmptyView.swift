@@ -10,16 +10,20 @@ import UIKit
 class EmptyView :UIView {
     private let titleLabel: UILabel = {
             let label = UILabel()
-            label.font = UIFont.boldSystemFont(ofSize: 16)
-            label.textColor = .black
+            label.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+            label.textColor = AppColors.ink
+            label.textAlignment = .center
+            label.numberOfLines = 0
             label.translatesAutoresizingMaskIntoConstraints = false
             return label
         }()
 
         private let descriptionLabel: UILabel = {
             let label = UILabel()
-            label.font = UIFont.systemFont(ofSize: 14)
-            label.textColor = .gray
+            label.font = UIFont.systemFont(ofSize: 15)
+            label.textColor = AppColors.inkSecondary
+            label.textAlignment = .center
+            label.numberOfLines = 0
             label.translatesAutoresizingMaskIntoConstraints = false
             return label
         }()
@@ -27,7 +31,8 @@ class EmptyView :UIView {
         private lazy var stackView: UIStackView = {
             let stackView = UIStackView(arrangedSubviews: [titleLabel, descriptionLabel])
             stackView.axis = .vertical
-            stackView.spacing = 8
+            stackView.alignment = .center
+            stackView.spacing = AppSpacing.sm
             stackView.translatesAutoresizingMaskIntoConstraints = false
             return stackView
         }()
@@ -46,10 +51,10 @@ class EmptyView :UIView {
             addSubview(stackView)
 
             NSLayoutConstraint.activate([
-                stackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-                stackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-                stackView.topAnchor.constraint(equalTo: topAnchor, constant: 16),
-                stackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -16),
+                stackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: AppSpacing.xl),
+                stackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -AppSpacing.xl),
+                stackView.topAnchor.constraint(equalTo: topAnchor, constant: AppSpacing.xl),
+                stackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -AppSpacing.xl),
             ])
         }
 

@@ -8,15 +8,15 @@
 import UIKit
 
 class HorizontalStackView: UIStackView {
-    
+
     init(subviews: [UIView],
          spacing: CGFloat = 0,
-         alignment: UIStackView.Alignment = .top,
+         alignment: UIStackView.Alignment = .center,
          distribution: UIStackView.Distribution = .fill,
          margins: UIEdgeInsets = .zero,
-         backgroundColor: UIColor = .white,
+         backgroundColor: UIColor = .clear,
          cornerRadius: CGFloat = 0) {
-        
+
         super.init(frame: .zero)
         subviews.forEach({ self.addArrangedSubview($0) })
         self.axis = .horizontal
@@ -27,12 +27,11 @@ class HorizontalStackView: UIStackView {
         self.layoutMargins = margins
         self.backgroundColor = backgroundColor
         self.layer.cornerRadius = cornerRadius
-        self.clipsToBounds = true
+        self.clipsToBounds = cornerRadius > 0
         self.translatesAutoresizingMaskIntoConstraints = false
     }
-    
+
     required init(coder: NSCoder) {
         super.init(coder: coder)
     }
 }
-

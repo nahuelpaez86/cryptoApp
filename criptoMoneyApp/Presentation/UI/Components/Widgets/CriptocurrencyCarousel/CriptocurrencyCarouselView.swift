@@ -13,75 +13,81 @@ protocol CriptocurrencyCarouselViewDelegate:AnyObject {
 }
 
 class CriptocurrencyCarouselView: UIView {
-    
+
     private var collectionView : UICollectionView
-    
+
     private lazy var viewAllButton: UIButton = {
         let btn = UIButton(type: .system, primaryAction: UIAction { _ in self.viewAllAction()})
         btn.translatesAutoresizingMaskIntoConstraints = false
-        btn.heightAnchor.constraint(equalToConstant: 50).isActive = true
         btn.setTitle("Ver todas", for: .normal)
-        btn.tintColor = UIColor.gray
+        btn.titleLabel?.font = UIFont.systemFont(ofSize: 15, weight: .regular)
+        btn.tintColor = AppColors.inkSecondary
         return btn
     }()
 
-    private lazy var titleLabel = TitleLabel(text: "Ultimas favoritas", style: .bold, type: .title2)
-    
+    private lazy var titleLabel = TitleLabel(text: "Ultimas favoritas", style: .primary, type: .title1)
+
     private lazy var viewAllHeader = HorizontalStackView(
                                               subviews: [titleLabel,viewAllButton],
-                                              spacing: 5,
+                                              spacing: AppSpacing.sm,
                                               alignment: .center,
-                                              distribution: .equalSpacing,
-                                              backgroundColor: AppColors.White3 ?? UIColor.clear)
-    
+                                              distribution: .equalSpacing)
+
     private lazy var mainStack : UIStackView = VerticalStackView(
-                                              subviews:[viewAllHeader,self.collectionView],spacing: 1,alignment: .fill,backgroundColor: AppColors.White3 ?? UIColor.clear)
+                                              subviews:[viewAllHeader,self.collectionView],
+                                              spacing: AppSpacing.md,
+                                              alignment: .fill)
     var delegate : CriptocurrencyCarouselViewDelegate?
     private var data : [CryptoPresentableItem] = []
-    
+
     override init(frame: CGRect) {
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: 186, height:156)
+        layout.itemSize = CGSize(width: 172, height: 124)
+        layout.minimumLineSpacing = AppSpacing.md
+        layout.minimumInteritemSpacing = AppSpacing.md
         layout.scrollDirection = .horizontal
         collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         super.init(frame: frame)
         configCollection()
         setView()
     }
-    
+
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
+
     func updateData(_ data : [CryptoPresentableItem] ) {
         self.data = data
         DispatchQueue.main.async {
             self.collectionView.reloadData()
         }
     }
-    
+
     private func configCollection() {
         collectionView.dataSource = self
         collectionView.delegate = self
         collectionView.register(CriptocurrencyCollectionViewCell.self, forCellWithReuseIdentifier: CriptocurrencyCollectionViewCell.identifier)
     }
-    
+
     private func setView() {
         addSubview(mainStack)
         mainStack.translatesAutoresizingMaskIntoConstraints = false
-        mainStack.topAnchor.constraint(equalTo: self.topAnchor).isActive = true
+        mainStack.topAnchor.constraint(equalTo: self.topAnchor, constant: AppSpacing.sm).isActive = true
         mainStack.bottomAnchor.constraint(equalTo: self.bottomAnchor).isActive = true
-        mainStack.leadingAnchor.constraint(equalTo: self.leadingAnchor,constant: 14).isActive = true
-        mainStack.trailingAnchor.constraint(equalTo: self.trailingAnchor,constant: -14).isActive = true
+        mainStack.leadingAnchor.constraint(equalTo: self.leadingAnchor,constant: AppLayout.screenMargin).isActive = true
+        mainStack.trailingAnchor.constraint(equalTo: self.trailingAnchor,constant: -AppLayout.screenMargin).isActive = true
         setCollectionView()
     }
-    
+
+    /// Transparent collection so the cards read as the only objects on the canvas.
     private func setCollectionView() {
         collectionView.translatesAutoresizingMaskIntoConstraints = false
-        collectionView.backgroundColor = AppColors.White3
-        collectionView.heightAnchor.constraint(equalToConstant: 160).isActive = true
+        collectionView.backgroundColor = .clear
+        collectionView.showsHorizontalScrollIndicator = false
+        collectionView.clipsToBounds = false
+        collectionView.heightAnchor.constraint(equalToConstant: 124).isActive = true
     }
-    
+
     private func viewAllAction() {
         self.delegate?.viewAllTouch()
     }
@@ -91,8 +97,8 @@ extension CriptocurrencyCarouselView: UICollectionViewDataSource, UICollectionVi
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return data.count
     }
-  
+
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         return CriptocurrencyCollectionViewCell.buildIn(collectionView, indexPath: indexPath, data: data[indexPath.item])
-    }   
+    }
 }

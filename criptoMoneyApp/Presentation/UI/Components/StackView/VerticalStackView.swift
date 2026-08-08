@@ -9,14 +9,14 @@
 import UIKit
 
 class VerticalStackView: UIStackView {
-    
+
     init(subviews: [UIView],
          spacing: CGFloat = 0,
          alignment: UIStackView.Alignment = .leading,
          distribution: UIStackView.Distribution = .fill,
          margins: UIEdgeInsets = .zero,
-         backgroundColor: UIColor = .white) {
-        
+         backgroundColor: UIColor = .clear) {
+
         super.init(frame: .zero)
         subviews.forEach({ self.addArrangedSubview($0) })
         self.axis = .vertical
@@ -28,7 +28,7 @@ class VerticalStackView: UIStackView {
         self.backgroundColor = backgroundColor
         self.translatesAutoresizingMaskIntoConstraints = false
     }
-    
+
     required init(coder: NSCoder) {
         super.init(coder: coder)
     }
